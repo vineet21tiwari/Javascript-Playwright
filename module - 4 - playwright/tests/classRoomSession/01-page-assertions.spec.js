@@ -38,7 +38,7 @@ test('T03 verify Dashboard URL after UNsucessful login with wrong password', asy
     await expect(page.getByRole('alert')).toHaveText('Invalid credentials');
 });
 
-test('T03 verify Dashboard URL after UNsucessful login with wrong password', async ({page})=>{
+test('T04 verify Dashboard URL after UNsucessful login with wrong password', async ({page})=>{
 
     await page.goto(logURL);
     await page.getByPlaceholder('Username').fill('Admin');
@@ -50,7 +50,7 @@ test('T03 verify Dashboard URL after UNsucessful login with wrong password', asy
     await expect(page.getByRole('alert')).toHaveText('Invalid credentials');
 });
 
-test('T03 verify Dashboard URL after UNsucessful login with wrong password', async ({page})=>{
+test('T05 verify Dashboard URL after UNsucessful login with wrong password', async ({page})=>{
 
     await page.goto(logURL);
     await page.locator('input[name="Username"]').fill('Admin');

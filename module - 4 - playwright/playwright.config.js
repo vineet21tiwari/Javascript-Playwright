@@ -38,10 +38,6 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'setup',
-      testMatch: /.*\.setup\.js/,
-    },
-    {
       name: 'chromium',
       use: { ...devices['Desktop Chrome']
 
@@ -58,6 +54,11 @@ export default defineConfig({
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
+    },
+
+    {
+      name: 'setup',
+      testMatch: /.*\.setup\.js/,
     },
 
     /* Test against mobile viewports. */
