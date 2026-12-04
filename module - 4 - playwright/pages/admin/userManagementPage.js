@@ -27,6 +27,23 @@ export class UserManagementPage {
 
         this.rows = page.locator('.oxd-table-body .oxd-table-card');
 
+        this.addUserHeading = page.getByRole('heading', {
+            name : 'Add User'
+        });
+
+        this.addUserRoleDropdown = page.locator('.oxd-select-text').first();
+        this.addUserStatusDropdown = page.locator('.oxd-select-text').nth(1);
+
+        this.addUserEmployeeName = page.getByPlaceholder('Type for hints...');
+        this.addUserUsername = page.locator('.oxd-input-group').filter({hasText: 'Username'}).locator('input')
+
+        this.passwordInput = page.locator('input[type="password"]').first();
+        this.confirmPasswordInput = page.locator('input[type="password"]').nth(1);
+
+        this.saveButton = page.getByRole('button' , { name: 'Save'});
+
+        this.cancelButton = page.getByRole('button' , { name: 'Cancel'});
+
     }
 
     async openUsers(){
@@ -75,6 +92,40 @@ export class UserManagementPage {
         await this.statusDropdown.click();
         await this.page.getByRole('option', {name: status}).click();
     }
+
+    async selectAddUserRole(role){
+        await this.addUserRoleDropdown.click();
+        await this.page.getByRole('option',{name : role}).click();
+    }
+
+    async selectAddUserStatus(status){
+        await this.addUserStatusDropdown.click();
+        await this.page.getByRole('option', {name: status}).click();
+    }
+
+    async selectEmployee(searchText){
+        await this.addUserEmployeeName.fill(searchText);
+        const option = this.page.getByRole('option').first();
+        await option.click();
+    }
+
+    async enterNewUsername(username){
+        await this.addUserUsername.fill(username);
+    }
+
+    async enterPasswords(password,confirmPassword){
+        await this.passwordInput.fill(password);
+        await this.confirmPasswordInput.fill(confirmPassword);
+    }
+
+    async clickSave(){
+        await this.saveButton.click();
+    }
+
+    async clickCancel(){
+        await this.cancelButton.click();
+    }
+
 
     getRow(index){
         return this.rows.nth(index);
