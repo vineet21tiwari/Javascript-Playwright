@@ -131,4 +131,96 @@ test.describe('Admin - User Manangement',()=>{
 
 
     });
+
+    test('TC09 - password mismatch', async({page}) =>{
+        await userManagementPage.clickAdd();
+
+        await expect(page).toHaveURL(/saveSystemUser/);
+        await expect(page.getByRole('heading',{name : 'Add User'})).toBeVisible();
+
+        await expect(userManagementPage.cancelButton).toBeVisible();
+        await expect(userManagementPage.cancelButton).toBeEnabled();
+
+        await userManagementPage.selectAddUserRole('ESS');
+
+        await userManagementPage.selectEmployee('Tomas Araya');
+        await userManagementPage.selectAddUserStatus('Enabled');
+
+        const username = `testuser_${Date.now()}`;
+
+        await userManagementPage.enterNewUsername(username);
+        const password = 'Test@12345';
+        const password2 = 'Test@1234567'
+        await userManagementPage.enterPasswords(password,password2);
+
+        await userManagementPage.clickSave();
+
+        await expect(page.getByText('Passwords do not match',{exact: true})).toBeVisible();
+
+
+    });
+
+
+    test('TC10 - clear username with keyboard', async({page}) =>{
+         await userManagementPage.enterUsername('Admin');
+
+         await expect(userManagementPage.usernameInput).toHaveValue('Admin');
+
+         await userManagementPage.page.waitForTimeout(1500)
+
+         await userManagementPage.usernameInput.press('Control+A');
+
+         await userManagementPage.page.waitForTimeout(1500)
+
+         await userManagementPage.usernameInput.press('Backspace')
+
+         await userManagementPage.page.waitForTimeout(1500)
+
+         await expect(userManagementPage.usernameInput).toBeEmpty();
+
+    });
+
+    test('TC11 - verfiy help tooltip using hover', async({page}) =>{
+
+        const helpIcon = page.getByTitle('Help');
+
+        await expect(helpIcon).toBeVisible();
+
+        await helpIcon.hover();
+
+        await userManagementPage.page.waitForTimeout(2000)
+
+        await expect(helpIcon).toHaveAttribute('title','Help')
+
+    });
+
+    test('TC12 - delete any user except Admin', async({page}) =>{
+
+        const rowCount = await userManagementPage.getRowCount();
+
+        let deletedUsername = 'testuser_8506945d';
+
+        for(let i = 0; i< rowCount;i++){
+            const row = userManagementPage.getRow(i);
+            await userManagementPage.page.waitForTimeout(3000)
+            const rowText = await row.innerText();
+            if(rowText.includes(deletedUsername)){
+                const deleteButton  = row.locator('button').first();
+                await deleteButton.click();
+                await userManagementPage.page.waitForTimeout(3000)
+                await page.getByRole('button',{
+                    name: /Yes, Delete/
+                }).click();
+
+                await userManagementPage.page.waitForTimeout(2000)
+                await expect(page.getByText('Successfully Deleted',{exact: true})).toBeVisible();
+
+                break;
+            }
+        }
+
+    });
+
+
+
 })
