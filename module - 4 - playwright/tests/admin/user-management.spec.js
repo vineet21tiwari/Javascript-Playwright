@@ -196,18 +196,34 @@ test.describe('Admin - User Manangement',()=>{
 
     test('TC12 - delete any user except Admin', async({page}) =>{
 
+        await expect(userManagementPage.rows.first()).toBeVisible();
         const rowCount = await userManagementPage.getRowCount();
-
-        let deletedUsername = 'testuser_8506945d';
+        console.log('row count : ', rowCount)
+        let deletedUsername = null;
+        await userManagementPage.page.waitForTimeout(3000)
 
         for(let i = 0; i< rowCount;i++){
             const row = userManagementPage.getRow(i);
+            console.log("Row : ", row);
+
+            const cells  = row.locator('.oxd-table-cell')
+             console.log("cell : ", cells);
+
+
+            const username = (await cells.nth(1).innerText()).trim();
+            console.log("Deleting user : ", deletedUsername);
             await userManagementPage.page.waitForTimeout(3000)
-            const rowText = await row.innerText();
-            if(rowText.includes(deletedUsername)){
+
+            
+            if(username !== 'Admin'){
+                deletedUsername = username
+                console.log("Deleting user : ", deletedUsername);
+
                 const deleteButton  = row.locator('button').first();
                 await deleteButton.click();
                 await userManagementPage.page.waitForTimeout(3000)
+
+                await expect(page.getByText('Are you sure?')).toBeVisible();
                 await page.getByRole('button',{
                     name: /Yes, Delete/
                 }).click();
@@ -218,6 +234,16 @@ test.describe('Admin - User Manangement',()=>{
                 break;
             }
         }
+
+        expect(deletedUsername).not.toBeNull();
+
+        await userManagementPage.enterUsername(deletedUsername);
+
+        await userManagementPage.clickSearch();
+
+        await expect(page.getByText(deletedUsername, {
+            exact:true
+        })).toHaveCount(0)
 
     });
 
