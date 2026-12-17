@@ -17,9 +17,13 @@ export class MyInfoPage{
 
         this.fileInput = page.locator('input[type="file"]');
 
-        this.saveButton = page.getByRole('button',{
+        this.attachmentSaveButton = page.getByRole('button',{
             name: 'Save'
         }).last();
+        this.attachmentRows = page.locator('.oxd-table-body .oxd-table-card');
+        // My Info sub-navigation
+        this.contactDetailsTab = page.getByText('Contact Details', { exact: true });
+        this.emergencyContactsTab = page.getByText('Emergency Contacts', { exact: true });
 
         
     }
@@ -35,7 +39,19 @@ export class MyInfoPage{
         await this.fileInput.setInputFiles(filePath);
     }
 
-    async clickSave(){
-        await this.saveButton.click();
+    async saveAttachment() {
+        await this.attachmentSaveButton.click();
     }
+
+    getAttachmentRow(fileName) {
+        return this.attachmentRows.filter({ hasText: fileName });
+    }
+    async openContactDetails() {
+        await this.contactDetailsTab.click();
+    }
+    async openEmergencyContacts() {
+        await this.emergencyContactsTab.click();
+    }
+
+
 }

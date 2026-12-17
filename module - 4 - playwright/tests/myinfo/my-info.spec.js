@@ -33,7 +33,7 @@ test.describe('My Info - Attachments',()=>{
 
         await myInfoPage.uploadFile('tests/test-data/cat.jpg');
 
-        await myInfoPage.clickSave();
+        await myInfoPage.saveAttachment();
 
         await expect(page.getByText('Successfully Saved',{
             exact: true
@@ -45,8 +45,34 @@ test.describe('My Info - Attachments',()=>{
 
     });
 
+    test('TC03 - Download uploaded attachment', async ({ page }) => {
 
-    
+        const fileName = 'cat.jpg';
+        const row = myInfoPage.getAttachmentRow(fileName);
+        await expect(row).toBeVisible();
+        // Inspect the row once and adjust the action-button index if needed.
+        const downloadButton = row.locator('button').last();
+        const downloadPromise = page.waitForEvent('download');
+        await downloadButton.click();
+        const download = await downloadPromise;
+        expect(download.suggestedFilename()).toContain('cat');
+
+    });
+
+    test('TC04 - Delete only the given attachment', async ({ page }) => {
+        const fileName = 'cat.jpg';
+        const row = myInfoPage.getAttachmentRow(fileName);
+        await expect(row).toBeVisible();
+        // Inspect the row once and use the actual Delete action index/title.
+        const deleteButton = row.locator('button').last();
+        await deleteButton.click();
+        await page.getByRole('button', { name: /Yes, Delete/ }).click();
+        await expect(
+        page.getByText('Successfully Deleted', { exact: true })
+        ).toBeVisible();
+        await expect(page.getByText(fileName, { exact: true })).toHaveCount(0);
+    });
 
 
+  
 })
