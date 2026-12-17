@@ -103,10 +103,46 @@ export class UserManagementPage {
         await this.page.getByRole('option', {name: status}).click();
     }
 
-    async selectEmployee(searchText){
+    async selectEmployeeVisible(searchText){
         await this.addUserEmployeeName.fill(searchText);
-        const option = this.page.getByRole('option').first();
+        const option = this.page.locator('.oxd-autocomplete-option').filter({
+            hasNotText: /Searching| No Records Found/
+        }).first();
+        await option.waitFor({state: 'visible'});
         await option.click();
+    }
+
+    async selectEmployeeAttached(searchText){
+        await this.addUserEmployeeName.fill(searchText);
+        const option = this.page.locator('.oxd-autocomplete-option').filter({
+            hasNotText: /Searching| No Records Found/
+        }).first();
+        await option.waitFor({state: 'attached'});
+        await option.click();
+    }
+
+    async selectEmployeeHidden(searchText){
+        await this.addUserEmployeeName.fill(searchText);
+        const option = this.page.locator('.oxd-autocomplete-option').filter({
+            hasNotText: /Searching| No Records Found/
+        }).first();
+        await option.waitFor({state: 'visible'});
+        await option.click();
+        await option.waitFor({
+            state: 'hidden'
+        })
+    }
+
+    async selectEmployeeDetached(searchText){
+        await this.addUserEmployeeName.fill(searchText);
+        const option = this.page.locator('.oxd-autocomplete-option').filter({
+            hasNotText: /Searching| No Records Found/
+        }).first();
+        await option.waitFor({state: 'visible'});
+        await option.click();
+        await option.waitFor({
+            state: 'detached'
+        })
     }
 
     async enterNewUsername(username){
@@ -132,3 +168,10 @@ export class UserManagementPage {
     }
 
 }
+
+await locator.waitFor({state: 'state-name',timeout: timeInMilliSecpnds})
+
+state : visible -----------> element exists and is visible : example employee suggestion
+state : 'hidden' ----------> element exists but is hidden or disappears from visibility 
+state : 'attached' --------> element exists DOM  
+state : 'detached' --------> element is removed from DOM 

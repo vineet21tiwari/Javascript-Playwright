@@ -97,7 +97,7 @@ test.describe('Admin - User Manangement',()=>{
 
     });
 
-    test('TC08 - Add a new User Successfully', async({page}) =>{
+    test('TC08 - Add a new User Successfully with visible State', async({page}) =>{
         await userManagementPage.clickAdd();
 
         await expect(page).toHaveURL(/saveSystemUser/);
@@ -108,7 +108,8 @@ test.describe('Admin - User Manangement',()=>{
 
         await userManagementPage.selectAddUserRole('ESS');
 
-        await userManagementPage.selectEmployee('Tomas Araya');
+        await userManagementPage.selectEmployeeVisible('a');
+        
         await userManagementPage.selectAddUserStatus('Enabled');
 
         const username = `testuser_${Date.now()}`;
@@ -143,7 +144,7 @@ test.describe('Admin - User Manangement',()=>{
 
         await userManagementPage.selectAddUserRole('ESS');
 
-        await userManagementPage.selectEmployee('Tomas Araya');
+        await userManagementPage.selectEmployeeVisible('Tomas Araya');
         await userManagementPage.selectAddUserStatus('Enabled');
 
         const username = `testuser_${Date.now()}`;
@@ -244,6 +245,78 @@ test.describe('Admin - User Manangement',()=>{
         await expect(page.getByText(deletedUsername, {
             exact:true
         })).toHaveCount(0)
+
+    });
+
+    test('TC13 - Add a new User Successfully with Attached State', async({page}) =>{
+        await userManagementPage.clickAdd();
+
+        await expect(page).toHaveURL(/saveSystemUser/);
+        await expect(page.getByRole('heading',{name : 'Add User'})).toBeVisible();
+
+        await expect(userManagementPage.cancelButton).toBeVisible();
+        await expect(userManagementPage.cancelButton).toBeEnabled();
+
+        await userManagementPage.selectAddUserRole('ESS');
+
+        await userManagementPage.selectEmployeeAttached('a');
+        
+        await userManagementPage.selectAddUserStatus('Enabled');
+
+        const username = `testuser_${Date.now()}`;
+
+        await userManagementPage.enterNewUsername(username);
+        const password = 'Test@12345';
+        await userManagementPage.enterPasswords(password,password);
+
+        await userManagementPage.clickSave();
+
+        const successMessage = page.getByText('Successfully Saved',{
+            exact: true
+        });
+        await expect(successMessage).toBeVisible();
+        await expect(page).toHaveURL(/viewSystemUser/);
+        await userManagementPage.enterUsername(username);
+        await userManagementPage.clickSearch();
+
+        await expect(page.getByText(username,{exact: true})).toBeVisible();
+
+
+    });
+
+    test('TC14 - Add a new User Successfully with hidden State', async({page}) =>{
+        await userManagementPage.clickAdd();
+
+        await expect(page).toHaveURL(/saveSystemUser/);
+        await expect(page.getByRole('heading',{name : 'Add User'})).toBeVisible();
+
+        await expect(userManagementPage.cancelButton).toBeVisible();
+        await expect(userManagementPage.cancelButton).toBeEnabled();
+
+        await userManagementPage.selectAddUserRole('ESS');
+
+        await userManagementPage.selectEmployeeAttached('a');
+        
+        await userManagementPage.selectAddUserStatus('Enabled');
+
+        const username = `testuser_${Date.now()}`;
+
+        await userManagementPage.enterNewUsername(username);
+        const password = 'Test@12345';
+        await userManagementPage.enterPasswords(password,password);
+
+        await userManagementPage.clickSave();
+
+        const successMessage = page.getByText('Successfully Saved',{
+            exact: true
+        });
+        await expect(successMessage).toBeVisible();
+        await expect(page).toHaveURL(/viewSystemUser/);
+        await userManagementPage.enterUsername(username);
+        await userManagementPage.clickSearch();
+
+        await expect(page.getByText(username,{exact: true})).toBeVisible();
+
 
     });
 
