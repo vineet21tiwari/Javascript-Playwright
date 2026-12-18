@@ -12,6 +12,9 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
+// These tests have their own projects below, so the browser projects skip them
+const ownProjectTests = ['**/tests/admin/**', '**/tests/myinfo/**', '**/tests/parallel.spec.js'];
+
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -20,8 +23,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  /* Maximum workers for the whole run (1 on CI). Project limits below cannot go above this. */
+  workers: process.env.CI ? 1 : 6,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -38,7 +41,29 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'admin',
+      testMatch: '**/tests/admin/**/*.spec.js',
+      workers: 2,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
+      name: 'myinfo',
+      testMatch: '**/tests/myinfo/**/*.spec.js',
+      workers: 4,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
+      name: 'parallel',
+      testMatch: '**/tests/parallel.spec.js',
+      workers: 6,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
       name: 'chromium',
+      testIgnore: ownProjectTests,
       use: { ...devices['Desktop Chrome']
 
         
@@ -48,11 +73,13 @@ export default defineConfig({
 
     {
       name: 'firefox',
+      testIgnore: ownProjectTests,
       use: { ...devices['Desktop Firefox'] },
     },
 
     {
       name: 'webkit',
+      testIgnore: ownProjectTests,
       use: { ...devices['Desktop Safari'] },
     },
 
