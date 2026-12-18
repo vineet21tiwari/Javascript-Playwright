@@ -169,9 +169,9 @@ export class UserManagementPage {
 
 }
 
-await locator.waitFor({state: 'state-name',timeout: timeInMilliSecpnds})
+// await locator.waitFor({state: 'state-name',timeout: timeInMilliSecpnds})
 
-state : visible -----------> element exists and is visible : example employee suggestion
-state : 'hidden' ----------> element exists but is hidden or disappears from visibility 
-state : 'attached' --------> element exists DOM  
-state : 'detached' --------> element is removed from DOM 
+// state : visible -----------> element exists and is visible : example employee suggestion
+// state : 'hidden' ----------> element exists but is hidden or disappears from visibility 
+// state : 'attached' --------> element exists DOM  
+// state : 'detached' --------> element is removed from DOM 
