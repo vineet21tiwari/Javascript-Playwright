@@ -70,6 +70,33 @@ export default defineConfig({
        },
 
     },
+    {
+      name: 'cross-chromium',
+      testMatch: '**/02-cross-browser.spec.js',
+      use: { ...devices['Desktop Chrome'],
+        channel: 'chrome'
+
+        
+       },
+
+    },
+    {
+      name: 'cross-firefox',
+      testMatch: '**/02-cross-browser.spec.js',
+      use: { ...devices['Desktop Firefox'],
+        channel : 'msedge'
+
+        
+       },
+
+    },
+    {
+      name: 'cross-webkit',
+      testMatch: '**/02-cross-browser.spec.js',
+      use: { ...devices['Desktop Safari']
+       },
+
+    },
 
     {
       name: 'firefox',
