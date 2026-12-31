@@ -13,7 +13,7 @@ import { defineConfig, devices } from '@playwright/test';
  * @see https://playwright.dev/docs/test-configuration
  */
 // These tests have their own projects below, so the browser projects skip them
-const ownProjectTests = ['**/tests/admin/**', '**/tests/myinfo/**', '**/tests/parallel.spec.js'];
+const ownProjectTests = ['**/tests/admin/**', '**/tests/myinfo/**', '**/tests/parallel.spec.js','**/tests/advanced/02-cross-browser.spec.js'];
 
 export default defineConfig({
   testDir: './tests',
